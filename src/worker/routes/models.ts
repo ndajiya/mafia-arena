@@ -12,6 +12,7 @@
 import { Hono } from 'hono';
 import type { Env, ApiProvider, ModelDbRecord } from '../types.js';
 import { parsePricingFromConfig, DEFAULT_PRICING } from '../ai/models.js';
+import { GPT6_MODELS } from '../ai/gpt6.js';
 
 /**
  * Static model lists for direct API providers.
@@ -39,6 +40,7 @@ const DIRECT_PROVIDER_MODELS: Record<string, Array<{
   supportsBatchPricing?: boolean;  // Whether provider supports batch API (50% discount)
 }>> = {
   openai: [
+    ...GPT6_MODELS,
     // GPT-5.2 family (latest Dec 2025)
     {
       id: 'openai/gpt-5.2-pro',

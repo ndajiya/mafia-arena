@@ -18,7 +18,7 @@ Why Mafia? Because it forces the interesting stuff:
 Benchmarks like MMLU test knowledge. They don’t really test **social intelligence**.
 
 There’s a growing pile of research that treats social games as the best testbed we have right now:
-- **Cicero (Meta)**: language + strategy to play [Diplomacy](https://noambrown.github.io/papers/22-Science-Diplomacy-TR.pdf).
+- **Cicero (Meta)**: language + strategy to play Diplomacy.
 - **Park et al.**: [Generative Agents](https://arxiv.org/abs/2304.03442) (memory + reflection in a simulated town).
 - **Werewolf Arena**: LLM evaluation through a deduction game ([paper](https://arxiv.org/pdf/2407.13943)).
 - **WOLF**: a framework that quantifies deception in Werewolf and highlights a big problem: the [Deception-Detection Gap](https://arxiv.org/html/2512.09187v1).

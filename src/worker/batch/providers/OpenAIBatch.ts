@@ -14,6 +14,7 @@
 
 import type { Env } from '../../types.js';
 import type { CompletionRequest, CompletionResponse } from '../../ai/types.js';
+import { getGPT6ChatOptions, GPT6_MODELS } from '../../ai/gpt6.js';
 import type { BatchRequest, BatchRequestResult, BatchJobStatus } from '../types.js';
 import { BaseBatchProvider } from './BaseBatchProvider.js';
 
@@ -341,18 +342,21 @@ export class OpenAIBatch extends BaseBatchProvider {
       model = model.slice('openai/'.length);
     }
 
+    const isGPT6 = GPT6_MODELS.some((entry) => entry.apiModelId === model);
     const body: Record<string, unknown> = {
       model,
       max_completion_tokens: request.maxTokens ?? 4096,
-      messages: [
-        { role: 'system', content: request.systemPrompt },
-        { role: 'user', content: request.userPrompt },
-      ],
-      temperature: request.temperature ?? 0.7,
+      ...(isGPT6 ? getGPT6ChatOptions(request) : {
+        messages: [
+          { role: 'system', content: request.systemPrompt },
+          { role: 'user', content: request.userPrompt },
+        ],
+        temperature: request.temperature ?? 0.7,
+      }),
     };
 
     // Add response_format for structured output
-    if (request.structuredOutput) {
+    if (request.structuredOutput && !isGPT6) {
       body.response_format = {
         type: 'json_schema',
         json_schema: {

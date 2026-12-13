@@ -63,14 +63,18 @@ test.describe('Site Navigation', () => {
     await expect(page.locator('h1').first()).toContainText('Mafia Arena');
   });
 
-  test('GitHub link opens in new tab', async ({ page }) => {
+  test('header omits Blog and GitHub links on desktop and mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto('/');
 
-    // Find GitHub link
-    const githubLink = page.getByRole('link', { name: /github/i });
-    await expect(githubLink).toBeVisible();
-    await expect(githubLink).toHaveAttribute('target', '_blank');
-    await expect(githubLink).toHaveAttribute('href', /github\.com/);
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('link', { name: 'FAQ' })).toBeVisible();
+    await expect(header.getByRole('link', { name: /blog|github/i })).toHaveCount(0);
+
+    await page.setViewportSize({ width: 375, height: 667 });
+    await header.getByRole('button', { name: 'Toggle menu' }).click();
+    await expect(header.getByRole('link', { name: 'FAQ' })).toBeVisible();
+    await expect(header.getByRole('link', { name: /blog|github/i })).toHaveCount(0);
   });
 });
 

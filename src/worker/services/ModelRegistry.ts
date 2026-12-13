@@ -16,6 +16,7 @@ import type { ApiProvider } from '../types.js';
 import type { BatchProvider } from '../batch/types.js';
 import { isTestModel } from '../ai/providers/MockE2EProvider.js';
 import { DEFAULT_PRICING } from '../ai/models.js';
+import { GPT6_MODELS } from '../ai/gpt6.js';
 
 // =============================================================================
 // CONSTANTS
@@ -311,6 +312,22 @@ export class ModelRegistry {
    * but not in D1, and would incorrectly be routed to OpenRouter.
    */
   private createFallbackContext(modelId: string): ModelContext {
+    const gpt6 = GPT6_MODELS.find((model) => model.id === modelId);
+    if (gpt6) {
+      return {
+        id: gpt6.id,
+        family: gpt6.family,
+        displayName: gpt6.name,
+        apiProvider: 'openai',
+        apiModelId: gpt6.apiModelId,
+        pricing: { input: gpt6.pricing.inputPer1M / 1000, output: gpt6.pricing.outputPer1M / 1000 },
+        batchPricing: this.deriveBatchPricing('openai', null),
+        contextLength: gpt6.contextLength,
+        structuredOutput: 'json_mode',
+        isTest: false,
+      };
+    }
+
     const family = this.extractFamily(modelId);
     const displayName = this.extractDisplayName(modelId);
     

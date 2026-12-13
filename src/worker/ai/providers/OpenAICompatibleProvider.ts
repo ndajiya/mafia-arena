@@ -12,6 +12,7 @@
 
 import type { AIProviderInterface, AIProviderConfig, CompletionRequest, CompletionResponse } from '../types.js';
 import { AIErrors } from '../errors.js';
+import { getGPT6ChatOptions, GPT6_MODELS } from '../gpt6.js';
 
 interface OpenAIResponse {
   id: string;
@@ -63,10 +64,10 @@ export class OpenAICompatibleProvider implements AIProviderInterface {
       { role: 'user', content: request.userPrompt },
     ];
 
+    const isGPT6 = this.name === 'openai-direct' && GPT6_MODELS.some((model) => model.apiModelId === this.modelId);
     const body: Record<string, unknown> = {
       model: this.modelId,
-      messages,
-      temperature: request.temperature ?? 0.7,
+      ...(isGPT6 ? getGPT6ChatOptions(request) : { messages, temperature: request.temperature ?? 0.7 }),
     };
 
     // OpenAI direct API uses max_completion_tokens, others use max_tokens
@@ -77,7 +78,7 @@ export class OpenAICompatibleProvider implements AIProviderInterface {
     }
 
     let useStructuredOutput = false;
-    if (request.structuredOutput) {
+    if (request.structuredOutput && !isGPT6) {
       body.tools = [{
         type: 'function',
         function: {

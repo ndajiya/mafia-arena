@@ -32,18 +32,14 @@ export function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  type NavLink = 
-    | { href: string; label: string; match: (p: string) => boolean; external?: false }
-    | { href: string; label: string; external: true; match?: never };
+  type NavLink = { href: string; label: string; match: (path: string) => boolean };
 
   const navLinks: NavLink[] = [
     { href: '/games', label: 'Games', match: (p: string) => p.startsWith('/games') },
   ];
 
   const rightNavLinks: NavLink[] = [
-    { href: '/blog', label: 'Blog', match: (p: string) => p.startsWith('/blog') },
     { href: '/faq', label: 'FAQ', match: (p: string) => p === '/faq' },
-    { href: 'https://github.com/mohsen1/mafia-arena', label: 'GitHub', external: true },
   ];
 
   return (
@@ -63,7 +59,7 @@ export function Header() {
                 to={link.href}
                 className={cn(
                   'transition-colors hover:text-foreground',
-                  link.match?.(pathname)
+                  link.match(pathname)
                     ? 'text-foreground font-medium'
                     : 'text-muted-foreground'
                 )}
@@ -116,30 +112,18 @@ export function Header() {
           {/* Right-side Navigation Links (Desktop) */}
           <nav className="hidden md:flex items-center gap-4 text-sm mr-2">
             {rightNavLinks.map((link) => (
-              link.external === true ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-foreground text-muted-foreground"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  className={cn(
-                    'transition-colors hover:text-foreground',
-                    link.match(pathname)
-                      ? 'text-foreground font-medium'
-                      : 'text-muted-foreground'
-                  )}
-                >
-                  {link.label}
-                </Link>
-              )
+              <Link
+                key={link.href}
+                to={link.href}
+                className={cn(
+                  'transition-colors hover:text-foreground',
+                  link.match(pathname)
+                    ? 'text-foreground font-medium'
+                    : 'text-muted-foreground'
+                )}
+              >
+                {link.label}
+              </Link>
             ))}
           </nav>
 
@@ -308,30 +292,18 @@ export function Header() {
 
                 {/* Navigation Links */}
                 {[...navLinks, ...rightNavLinks].map((link) => (
-                  link.external === true ? (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block px-4 py-2.5 text-sm transition-colors hover:bg-muted text-muted-foreground"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      className={cn(
-                        'block px-4 py-2.5 text-sm transition-colors hover:bg-muted',
-                        link.match(pathname)
-                          ? 'text-foreground font-medium bg-muted/50'
-                          : 'text-muted-foreground'
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  )
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    className={cn(
+                      'block px-4 py-2.5 text-sm transition-colors hover:bg-muted',
+                      link.match(pathname)
+                        ? 'text-foreground font-medium bg-muted/50'
+                        : 'text-muted-foreground'
+                    )}
+                  >
+                    {link.label}
+                  </Link>
                 ))}
                 <Link
                   to="/games/new"

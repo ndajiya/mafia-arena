@@ -52,13 +52,6 @@ export default function TermsOfService() {
           The platform is provided "as is" without warranties.
         </p>
       </section>
-
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Contact</h2>
-        <p className="text-sm text-muted-foreground">
-          Questions? Reach out on <a href="https://twitter.com/mohsen____" target="_blank" rel="noreferrer" className="text-primary hover:underline">Twitter</a> or <a href="https://github.com/mohsen1" target="_blank" rel="noreferrer" className="text-primary hover:underline">GitHub</a>.
-        </p>
-      </section>
     </div>
   );
 }
